@@ -190,22 +190,27 @@ html {
   font-size: var(--font-size);
 }
 
-/* ── PROTOTYPE animation keyframes (throwaway — see src/prototype/) ───────── */
-@keyframes pt-float      { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
-@keyframes pt-orbit      { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-@keyframes pt-orbit-rev  { from{transform:rotate(360deg)} to{transform:rotate(0deg)} }
-@keyframes pt-pulse-ring { 0%{transform:scale(.85);opacity:.7} 70%{transform:scale(1.25);opacity:0} 100%{opacity:0} }
-@keyframes pt-shimmer    { from{background-position:200% 0} to{background-position:-200% 0} }
-@keyframes pt-caret      { 0%,49%{opacity:1} 50%,100%{opacity:0} }
-@keyframes pt-rise       { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-@keyframes pt-grid       { from{background-position:0 0} to{background-position:56px 56px} }
-@keyframes pt-scan       { 0%{top:-10%} 100%{top:110%} }
-@keyframes pt-blob       { 0%,100%{border-radius:58% 42% 47% 53%/48% 55% 45% 52%} 50%{border-radius:44% 56% 60% 40%/56% 44% 56% 44%} }
+/* ── Motion ──────────────────────────────────────────────────────────────── */
+@keyframes ping-soft { 0%{transform:scale(.8);opacity:.75} 70%{transform:scale(2.2);opacity:0} 100%{opacity:0} }
+@keyframes float-dot { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes caret     { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+@keyframes shimmer   { from{background-position:200% 0} to{background-position:-200% 0} }
+@keyframes rise      { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes ai-ping   { 0%{transform:scale(.8);opacity:.75} 70%{transform:scale(2.2);opacity:0} 100%{opacity:0} }
 
-.pt-rise      { animation: pt-rise .7s cubic-bezier(.22,1,.36,1) both }
-.pt-grid-bg   { background-image:linear-gradient(rgba(120,140,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,255,.10) 1px,transparent 1px); background-size:56px 56px; animation:pt-grid 7s linear infinite }
-.pt-shimmer   { background-size:200% auto; animation:pt-shimmer 5s linear infinite }
-@keyframes pt-marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.shimmer         { background-size:200% auto; animation:shimmer 5s linear infinite }
+.reveal          { animation:rise .7s cubic-bezier(.22,1,.36,1) both }
+.reveal-delay-1  { animation-delay:.12s }
+.reveal-delay-2  { animation-delay:.24s }
 
-/* AI stack */
-@keyframes ai-ping { 0%{transform:scale(.8);opacity:.75} 70%{transform:scale(2.2);opacity:0} 100%{opacity:0} }
+/* Never animate for visitors who asked not to. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html { scroll-behavior: smooth }

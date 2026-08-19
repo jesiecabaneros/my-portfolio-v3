@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Reveal } from "./Reveal";
 
 type Group = {
   category: string;
@@ -40,39 +40,10 @@ const AI_STACK: Group[] = [
   },
 ];
 
-function useReveal<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return { ref, shown };
-}
-
 export function AIStack() {
-  const { ref, shown } = useReveal<HTMLDivElement>();
-
   return (
-    <div ref={ref} className="mb-16">
-      <div className="mb-8 text-center">
+    <div className="mb-16">
+      <Reveal className="mb-8 text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-xs tracking-wide text-indigo-300">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full rounded-full bg-indigo-400 [animation:ai-ping_2.4s_ease-out_infinite]" />
@@ -84,16 +55,14 @@ export function AIStack() {
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
           Models are the easy part. Most of the value is in the plumbing around them.
         </p>
-      </div>
+      </Reveal>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {AI_STACK.map((group, i) => (
-          <div
+          <Reveal
             key={group.category}
-            style={{ transitionDelay: `${i * 70}ms` }}
-            className={`group relative overflow-hidden rounded-xl border border-border bg-card p-5 transition-all duration-700 ease-out hover:-translate-y-1 hover:border-indigo-400/40 ${
-              shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-            }`}
+            delay={i * 70}
+            className="group relative overflow-hidden rounded-xl border border-border bg-card p-5 hover:-translate-y-1 hover:border-indigo-400/40"
           >
             {/* hover wash */}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-fuchsia-500/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -115,7 +84,7 @@ export function AIStack() {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </div>

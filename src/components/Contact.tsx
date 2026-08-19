@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Reveal } from "./Reveal";
 import { Button } from "./ui/button";
 import {
   Card,
@@ -79,16 +80,16 @@ export function Contact() {
   return (
     <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl mb-4">Let's Work Together</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             I'm always interested in discussing new opportunities and
             challenging projects
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          <div className="space-y-8">
+          <Reveal className="space-y-8">
             <div>
               <h3 className="text-2xl mb-6">Get in Touch</h3>
               <p className="text-lg text-muted-foreground mb-8">
@@ -141,8 +142,9 @@ export function Contact() {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
 
+          <Reveal delay={120}>
           <Card>
             <CardHeader>
               <CardTitle>Send a Message</CardTitle>
@@ -194,6 +196,7 @@ export function Contact() {
               </form>
             </CardContent>
           </Card>
+          </Reveal>
         </div>
       </div>
     </section>

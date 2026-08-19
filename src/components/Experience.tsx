@@ -1,4 +1,5 @@
 import { Briefcase } from "lucide-react";
+import { Reveal } from "./Reveal";
 import { Card, CardContent } from "./ui/card";
 
 export function Experience() {
@@ -57,9 +58,9 @@ export function Experience() {
   return (
     <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl mb-4">My Experience</h2>
-        </div>
+        </Reveal>
 
         <div className="grid  gap-12 items-center">
           {/* <div className="space-y-6">
@@ -84,14 +85,28 @@ export function Experience() {
 
           <div className="grid gap-6">
             {highlights.map((highlight, index) => (
-              <Card key={index} className="border-border">
+              <Reveal key={index} delay={index * 90}>
+              <Card className={`border-border transition-colors ${
+                index === 0 ? "border-indigo-400/40 bg-indigo-500/[0.04]" : ""
+              }`}>
                 <CardContent className="p-6">
                   <div className="flex items-start space-x-4">
                     <div className="flex-shrink-0">
                       <highlight.icon className="h-8 w-8 text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-lg mb-2">{highlight.title}</h3>
+                      <h3 className="text-lg mb-2 flex flex-wrap items-center gap-2">
+                        {highlight.title}
+                        {highlight.duration.includes("Present") && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-normal text-emerald-300">
+                            <span className="relative flex h-1.5 w-1.5">
+                              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 [animation:ping-soft_2.4s_ease-out_infinite]" />
+                              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            </span>
+                            Current
+                          </span>
+                        )}
+                      </h3>
                       <h4 className="text-md mb-2">
                         {highlight.company} - {highlight.duration}
                       </h4>
@@ -104,6 +119,7 @@ export function Experience() {
                   </div>
                 </CardContent>
               </Card>
+              </Reveal>
             ))}
           </div>
         </div>

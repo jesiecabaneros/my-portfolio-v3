@@ -1,4 +1,5 @@
 import { Code2, Users, Zap } from "lucide-react";
+import { Reveal } from "./Reveal";
 import { Card, CardContent } from "./ui/card";
 
 export function About() {
@@ -23,15 +24,15 @@ export function About() {
   return (
     <section id="about" className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl mb-4">About Me</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Passionate about building scalable, maintainable, and user-centric web applications
+            Building AI systems on eight years of production engineering
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
+          <Reveal className="space-y-6">
             <p className="text-lg leading-relaxed">
               With over 8 years in software development, I've had the privilege of working on 
               diverse projects spanning from startup MVPs to enterprise-scale applications. 
@@ -49,11 +50,12 @@ export function About() {
               sharing knowledge. I've mentored junior developers and led technical initiatives 
               that improved development workflows and application performance.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid gap-6">
             {highlights.map((highlight, index) => (
-              <Card key={index} className="border-border">
+              <Reveal key={index} delay={index * 90}>
+              <Card className="border-border transition-transform hover:-translate-y-1">
                 <CardContent className="p-6">
                   <div className="flex items-start space-x-4">
                     <div className="flex-shrink-0">
@@ -66,6 +68,7 @@ export function About() {
                   </div>
                 </CardContent>
               </Card>
+              </Reveal>
             ))}
           </div>
         </div>

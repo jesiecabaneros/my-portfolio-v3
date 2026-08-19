@@ -7,26 +7,26 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <div className="text-center md:text-left">
             <p className="text-lg font-medium">Jesie Cabaneros</p>
-            <p className="text-muted-foreground">Frontend Developer</p>
+            <p className="text-muted-foreground">AI Solutions Developer</p>
           </div>
 
           <div className="flex space-x-6">
             <a
-              href="#"
+              href="https://github.com/jesiecabaneros"
               className="text-muted-foreground hover:text-primary transition-colors"
               aria-label="GitHub"
             >
               <Github className="h-6 w-6" />
             </a>
             <a
-              href="#"
+              href="https://www.linkedin.com/in/jesie-cabaneros-53a03916b/"
               className="text-muted-foreground hover:text-primary transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin className="h-6 w-6" />
             </a>
             <a
-              href="#"
+              href="mailto:jccabaneros18@gmail.com"
               className="text-muted-foreground hover:text-primary transition-colors"
               aria-label="Email"
             >
