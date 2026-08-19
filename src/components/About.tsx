@@ -1,4 +1,5 @@
 import { Code2, Users, Zap } from "lucide-react";
+import { NodeField } from "./NodeField";
 import { Reveal } from "./Reveal";
 import { Card, CardContent } from "./ui/card";
 
@@ -22,8 +23,10 @@ export function About() {
   ];
 
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <section id="about" className="relative isolate overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+      <NodeField variant="indigo" seed={7} count={30} className="opacity-30 drift" />
+
+      <div className="relative max-w-7xl mx-auto">
         <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl mb-4">About Me</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">

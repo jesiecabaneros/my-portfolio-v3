@@ -1,27 +1,34 @@
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { NodeField } from "./NodeField";
 import { Button } from "./ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
-import { Label } from "./ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
-import { useRef, useState } from "react";
-import emailjs from "emailjs-com";
+const EMAIL = "jccabaneros18@gmail.com";
+
+const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
+  "Project enquiry",
+)}&body=${encodeURIComponent(
+  "Hi Jesie,\n\nA bit about the project:\n\n- What you're building:\n- Timeline:\n- Budget range:\n\nThanks!",
+)}`;
+
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked (insecure context / permissions) — the mailto link
+      // and the visible address both still work, so fail quietly.
+    }
+  };
+
   const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "jccabaneros18@gmail.com",
-      href: "mailto:jccabaneros18@gmail.com",
-    },
+    { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
     {
       icon: Phone,
       label: "Phone",
@@ -32,7 +39,7 @@ export function Contact() {
       icon: MapPin,
       label: "Location",
       value: "Zamboanga del Norte, Philippines",
-      href: "#",
+      href: "https://www.google.com/maps/search/Zamboanga+del+Norte,+Philippines",
     },
   ];
 
@@ -51,35 +58,14 @@ export function Contact() {
     },
   ];
 
-  const formRef = useRef();
-  const [status, setStatus] = useState("");
-
-  const sendEmail = (e) => {
-    e.preventDefault();
-    setStatus("Sending...");
-
-    emailjs
-      .sendForm(
-        "service_aodj25d", // your EmailJS Service ID
-        "template_1wz0mxp", // your EmailJS Template ID
-        formRef.current,
-        "Iluba-mXUKczsUJGq" // your EmailJS Public Key
-      )
-      .then(
-        () => {
-          setStatus("✅ Message sent!");
-          formRef.current.reset();
-        },
-        (error) => {
-          console.error(error);
-          setStatus("❌ Failed to send message.");
-        }
-      );
-  };
-
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <div className="max-w-7xl mx-auto">
+    <section
+      id="contact"
+      className="relative isolate overflow-hidden py-20 px-4 sm:px-6 lg:px-8 bg-muted/30"
+    >
+      <NodeField variant="emerald" seed={41} count={28} className="opacity-30 drift" />
+
+      <div className="relative max-w-7xl mx-auto">
         <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl mb-4">Let's Work Together</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -93,9 +79,9 @@ export function Contact() {
             <div>
               <h3 className="text-2xl mb-6">Get in Touch</h3>
               <p className="text-lg text-muted-foreground mb-8">
-                Whether you're looking for a frontend developer to join your
-                team, need consultation on your project, or just want to discuss
-                the latest in web development, I'd love to hear from you.
+                Whether you need an AI system built, automation wired across the
+                tools you already use, or a developer to join your team — I'd
+                love to hear about it.
               </p>
             </div>
 
@@ -106,11 +92,15 @@ export function Contact() {
                     <info.icon className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">
-                      {info.label}
-                    </p>
+                    <p className="text-sm text-muted-foreground">{info.label}</p>
                     <a
                       href={info.href}
+                      target={info.href.startsWith("http") ? "_blank" : undefined}
+                      rel={
+                        info.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
                       className="text-foreground hover:text-primary transition-colors"
                     >
                       {info.value}
@@ -145,57 +135,72 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={120}>
-          <Card>
-            <CardHeader>
-              <CardTitle>Send a Message</CardTitle>
-              <CardDescription>
-                Fill out the form below and I'll get back to you within 24 hours
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form className="space-y-6" ref={formRef} onSubmit={sendEmail}>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Name</Label>
-                    <Input id="name" name="name" placeholder="Your name" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="your@email.com"
-                    />
-                  </div>
+            <Card className="relative overflow-hidden border-indigo-400/25">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-fuchsia-500/10"
+              />
+              <CardHeader className="relative">
+                <CardTitle className="text-2xl">Start a conversation</CardTitle>
+              </CardHeader>
+
+              <CardContent className="relative space-y-6">
+                <p className="text-muted-foreground">
+                  Email is the fastest way to reach me — I reply within one
+                  business day. Tell me what you're building and roughly when you
+                  need it.
+                </p>
+
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <Button asChild className="flex-1">
+                    <a href={MAILTO}>
+                      <Mail className="mr-2 h-4 w-4" />
+                      Email me
+                    </a>
+                  </Button>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={copyEmail}
+                    aria-live="polite"
+                    className="flex-1"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="mr-2 h-4 w-4" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="mr-2 h-4 w-4" />
+                        Copy address
+                      </>
+                    )}
+                  </Button>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="subject">Subject</Label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    placeholder="Project inquiry"
-                  />
+                <div className="rounded-lg border border-border bg-background/50 p-4">
+                  <p className="font-mono text-sm break-all">{EMAIL}</p>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder="Tell me about your project or how I can help..."
-                    className="min-h-[120px]"
-                  />
+                <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+                  {[
+                    "AI systems & agents",
+                    "Workflow automation",
+                    "Frontend engineering",
+                    "Consulting",
+                  ].map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-muted-foreground"
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
-
-                <Button type="submit" className="w-full">
-                  <Mail className="mr-2 h-4 w-4" />
-                  Send Message
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
           </Reveal>
         </div>
       </div>

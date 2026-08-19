@@ -1,4 +1,5 @@
 import { AIStack } from "./AIStack";
+import { NodeField } from "./NodeField";
 import { Badge } from "./ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Progress } from "./ui/progress";
@@ -43,8 +44,10 @@ export function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <div className="max-w-7xl mx-auto">
+    <section id="skills" className="relative isolate overflow-hidden py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+      <NodeField variant="sky" seed={19} count={34} className="opacity-25 drift" />
+
+      <div className="relative max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl mb-4">Skills & Expertise</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">

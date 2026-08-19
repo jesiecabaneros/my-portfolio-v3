@@ -1,4 +1,5 @@
 import { Briefcase } from "lucide-react";
+import { NodeField } from "./NodeField";
 import { Reveal } from "./Reveal";
 import { Card, CardContent } from "./ui/card";
 
@@ -56,8 +57,10 @@ export function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <section id="experience" className="relative isolate overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+      <NodeField variant="fuchsia" seed={31} count={26} className="opacity-25 drift" />
+
+      <div className="relative max-w-7xl mx-auto">
         <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl mb-4">My Experience</h2>
         </Reveal>
