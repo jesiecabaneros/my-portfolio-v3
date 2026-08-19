@@ -206,3 +206,6 @@ html {
 .pt-grid-bg   { background-image:linear-gradient(rgba(120,140,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,255,.10) 1px,transparent 1px); background-size:56px 56px; animation:pt-grid 7s linear infinite }
 .pt-shimmer   { background-size:200% auto; animation:pt-shimmer 5s linear infinite }
 @keyframes pt-marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* AI stack */
+@keyframes ai-ping { 0%{transform:scale(.8);opacity:.75} 70%{transform:scale(2.2);opacity:0} 100%{opacity:0} }

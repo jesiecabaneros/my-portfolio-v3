@@ -1,3 +1,4 @@
+import { AIStack } from "./AIStack";
 import { Badge } from "./ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Progress } from "./ui/progress";
@@ -47,9 +48,11 @@ export function Skills() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl mb-4">Skills & Expertise</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Comprehensive knowledge across the modern frontend development stack
+            AI systems on top of eight years of production frontend engineering
           </p>
         </div>
+
+        <AIStack />
 
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
           <Card>
