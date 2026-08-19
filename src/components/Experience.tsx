@@ -5,6 +5,19 @@ export function Experience() {
   const highlights = [
     {
       icon: Briefcase,
+      title: "AI Solutions Developer",
+      company: "SELRAI",
+      duration: "Sep. 2025 - Present",
+      description: [
+        "Build and ship AI kits that give non-technical business owners working automation — installed in two commands, with no developer required.",
+        "Develop LLM-backed tools on the Claude Agent SDK and MCP, wiring business systems such as Airtable, HubSpot, Notion and Linear into a single assistant.",
+        "Built and deployed a self-hosted form platform (Next.js, Prisma, Neon, Vercel) as a Typeform alternative, running live for clients.",
+        "Automate quoting, intake, follow-up and reporting workflows across n8n, Make and Zapier.",
+        "Run hands-on workshops teaching business owners to operate these systems themselves.",
+      ],
+    },
+    {
+      icon: Briefcase,
       title: "Front-end Developer",
       company: "Hypersense Software",
       duration: "May. 2022 - Sep. 2025",
@@ -51,7 +64,7 @@ export function Experience() {
         <div className="grid  gap-12 items-center">
           {/* <div className="space-y-6">
             <p className="text-lg leading-relaxed">
-              With over 7 years in frontend development, I've had the privilege of working on 
+              With over 8 years in software development, I've had the privilege of working on 
               diverse projects spanning from startup MVPs to enterprise-scale applications. 
               My journey began with Angular, where I mastered component architecture and 
               dependency injection patterns.

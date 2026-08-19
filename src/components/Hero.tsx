@@ -11,7 +11,7 @@ export function Hero() {
               Frontend <span className="text-primary">Developer</span>
             </h1>
             <p className="text-xl sm:text-2xl text-muted-foreground max-w-3xl mx-auto">
-              Crafting exceptional web experiences with <strong>7 years</strong> of expertise in 
+              Crafting exceptional web experiences with <strong>8 years</strong> of expertise in 
               Angular, React, and Next.js
             </p>
           </div>

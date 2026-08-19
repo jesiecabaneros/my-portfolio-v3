@@ -5,11 +5,11 @@ import { Progress } from "./ui/progress";
 
 export function Skills() {
   const mainSkills = [
-    { name: "Angular", level: 95, years: "7 years" },
-    { name: "React", level: 90, years: "3 years" },
-    { name: "Next.js", level: 85, years: "3 years" },
-    { name: "TypeScript", level: 90, years: "6 years" },
-    { name: "JavaScript", level: 95, years: "7 years" },
+    { name: "Angular", level: 95, years: "8 years" },
+    { name: "React", level: 90, years: "4 years" },
+    { name: "Next.js", level: 85, years: "4 years" },
+    { name: "TypeScript", level: 90, years: "7 years" },
+    { name: "JavaScript", level: 95, years: "8 years" },
   ];
 
   const technologies = [

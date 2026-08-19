@@ -5,7 +5,7 @@ export function About() {
   const highlights = [
     {
       icon: Code2,
-      title: "7+ Years Experience",
+      title: "8+ Years Experience",
       description: "Deep expertise in modern frontend frameworks and best practices"
     },
     // {
@@ -33,7 +33,7 @@ export function About() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <p className="text-lg leading-relaxed">
-              With over 7 years in frontend development, I've had the privilege of working on 
+              With over 8 years in software development, I've had the privilege of working on 
               diverse projects spanning from startup MVPs to enterprise-scale applications. 
               My journey began with Angular, where I mastered component architecture and 
               dependency injection patterns.
