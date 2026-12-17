@@ -9,7 +9,7 @@ export function Experience() {
       icon: Briefcase,
       title: "AI Solutions Developer",
       company: "SELRAI",
-      duration: "Sep. 2025 - Present",
+      duration: "Sep. 2025 - Dec 2026",
       description: [
         "Build and ship AI kits that give non-technical business owners working automation — installed in two commands, with no developer required.",
         "Develop LLM-backed tools on the Claude Agent SDK and MCP, wiring business systems such as Airtable, HubSpot, Notion and Linear into a single assistant.",
