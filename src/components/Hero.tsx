@@ -174,6 +174,14 @@ export function Hero() {
           >
             See the work
           </a>
+          <a
+            href="/JesieCabanerosResume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl border border-white/15 px-6 py-3 font-medium transition hover:bg-white/10"
+          >
+            My resume
+          </a>
         </div>
       </div>
     </section>
