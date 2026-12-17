@@ -1,29 +1,31 @@
-import { useEffect } from "react";
-import { Header } from "./components/Header";
-import { Hero } from "./components/Hero";
-import { About } from "./components/About";
-import { Skills } from "./components/Skills";
-import { Contact } from "./components/Contact";
-import { Footer } from "./components/Footer";
-import { Experience } from "./components/Experience";
+import { useLenis } from "./lib/motion";
+import { Aurora } from "./components/site/Aurora";
+import { Nav } from "./components/site/Nav";
+import { Hero } from "./components/site/Hero";
+import { Bento } from "./components/site/Bento";
+import { Marquee } from "./components/site/Marquee";
+import { About } from "./components/site/About";
+import { WorkReel } from "./components/site/WorkReel";
+import { WorkStack } from "./components/site/WorkStack";
+import { Experience } from "./components/site/Experience";
+import { Contact } from "./components/site/Contact";
 
 export default function App() {
-  useEffect(() => {
-    // Set dark mode by default for night mode theme
-    document.documentElement.classList.add("dark");
-  }, []);
-
+  useLenis();
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Header />
-      <main>
+    <div className="bg-[#05060b] text-white overflow-x-hidden" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+      <Aurora />
+      <Nav />
+      <main className="relative z-10">
         <Hero />
+        <Bento />
+        <Marquee />
         <About />
-        <Skills />
+        <WorkReel />
+        <WorkStack />
         <Experience />
         <Contact />
       </main>
-      <Footer />
     </div>
   );
 }
