@@ -5,7 +5,7 @@ import { work, groups } from "../../data/work";
 import { Split } from "./Split";
 import { groupColour, mono } from "./styles";
 
-/** All work, one sticky card per group; each card sinks back as the next slides over it. */
+/** All projects, one sticky card per group; each card sinks back as the next slides over it. */
 export function WorkStack() {
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
@@ -24,7 +24,7 @@ export function WorkStack() {
 
   return (
     <section ref={ref} className="max-w-6xl mx-auto px-4 py-28">
-      <h2 className="reveal-heading text-4xl md:text-6xl font-extrabold tracking-tight overflow-hidden mb-10"><Split text="Everything I've built" /></h2>
+      <h2 className="reveal-heading text-4xl md:text-6xl font-extrabold tracking-tight overflow-hidden mb-10"><Split text="All my projects" /></h2>
       {groups.map((g, gi) => {
         const items = work.filter((w) => w.group === g);
         return (

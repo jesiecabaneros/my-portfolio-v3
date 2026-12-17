@@ -5,11 +5,11 @@ import { work } from "../../data/work";
 import { mono, tile } from "./styles";
 
 const terminal = [
-  "$ claude \"build me a form site\"",
-  "✓ Next.js + Prisma + Neon",
+  "$ claude \"build a karaoke party app\"",
+  "✓ React + realtime rooms",
   "✓ deployed to Vercel",
-  "$ launch-guard check",
-  "✓ 7 checks passed",
+  "$ open singalong-karaoke.vercel.app",
+  "✓ party started",
 ].join("\n");
 
 /** Types the terminal lines out, pauses, then starts again. */
