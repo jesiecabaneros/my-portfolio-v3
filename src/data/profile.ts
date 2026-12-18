@@ -40,3 +40,12 @@ export const experience = [
   { role: "Web Developer Intern", company: "Syntactics Inc.", when: "Nov 2017 — Feb 2018",
     points: ["Fixed and sped up existing sites.", "PSD to responsive WordPress."] },
 ];
+
+export const certs = [
+  { title: "Building with the Claude API", issuer: "Anthropic", url: "https://verify.skilljar.com/c/nta7km4chpyp",
+    blurb: "Messages API, tool use, RAG, prompt caching, evals and agent workflows." },
+  { title: "Introduction to Model Context Protocol", issuer: "Anthropic", url: "https://verify.skilljar.com/c/3q5i4nt2rob6",
+    blurb: "Building MCP servers and clients: tools, resources and prompts." },
+  { title: "Claude Code in Action", issuer: "Anthropic", url: "https://verify.skilljar.com/c/hmzko25hgia3",
+    blurb: "Using Claude Code day to day: context, hooks, MCP and automation." },
+];

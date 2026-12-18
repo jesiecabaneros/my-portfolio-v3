@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP, reducedMotion } from "../../lib/motion";
 
-const links = ["about", "work", "experience", "contact"];
+const links = ["about", "work", "experience", "certs", "contact"];
 
 export function Nav() {
   const ref = useRef<HTMLElement>(null);

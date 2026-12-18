@@ -8,6 +8,7 @@ import { About } from "./components/site/About";
 import { WorkReel } from "./components/site/WorkReel";
 import { WorkStack } from "./components/site/WorkStack";
 import { Experience } from "./components/site/Experience";
+import { Certs } from "./components/site/Certs";
 import { Contact } from "./components/site/Contact";
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
         <WorkReel />
         <WorkStack />
         <Experience />
+        <Certs />
         <Contact />
       </main>
     </div>
