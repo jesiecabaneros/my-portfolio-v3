@@ -25,7 +25,7 @@ function Typer() {
 
 export function Bento() {
   const ref = useRef<HTMLElement>(null);
-  const live = work.filter((w) => w.link);
+  const live = work.filter((w) => w.link && w.group !== "n8n automations");
 
   useGSAP(() => {
     const el = ref.current!;

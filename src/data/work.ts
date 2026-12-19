@@ -1,6 +1,6 @@
-// My personal projects. `featured` items also appear in the Selected work reel.
+// n8n automations I built for businesses, plus my personal projects. `featured` items also appear in the Selected work reel.
 
-export type Group = "Personal apps" | "Telegram bots";
+export type Group = "n8n automations" | "Personal apps" | "Telegram bots";
 
 export type WorkItem = {
   title: string;
@@ -12,6 +12,15 @@ export type WorkItem = {
 };
 
 export const work: WorkItem[] = [
+  // ---- n8n automations (production) ----
+  { title: "Booking & Enquiry Assistant", group: "n8n automations", featured: true, tags: ["n8n", "Pinecone RAG", "Claude", "Gmail"],
+    blurb: "Reads new emails and website form entries, sorts bookings from questions, and drafts replies from a knowledge base of rooms, prices and FAQs. The owner reviews every draft on Telegram before it goes out.",
+    link: "https://www.loom.com/share/68f6614206d64c47a8304a618848a64d" },
+  { title: "Maintenance Request Tracker", group: "n8n automations", featured: true, tags: ["n8n", "GoHighLevel SMS", "Airtable"],
+    blurb: "Restaurant maintenance requests come in by SMS or form and land in Airtable. Operators get SMS reminders of jobs due today and in 3 days, reply with a finish date, and get asked on the due day if it's done." },
+  { title: "Telegram Business Assistant", group: "n8n automations", featured: true, tags: ["n8n", "Telegram", "Notion", "OpenAI"],
+    blurb: "One Telegram bot for the day: daily email check, start and end of day summaries, draft emails, reminders, and Notion tasks assigned to the team." },
+
   // ---- Personal apps ----
   { title: "Singalong", group: "Personal apps", featured: true, tags: ["React", "YouTube", "Realtime"],
     blurb: "Party karaoke: songs play on the TV, guests join with a 4-letter code and queue from their phones.",
@@ -41,4 +50,4 @@ export const work: WorkItem[] = [
     blurb: "A 7am Telegram message when a credit card payment is due within 7 days. One command records a payment." },
 ];
 
-export const groups: Group[] = ["Personal apps", "Telegram bots"];
+export const groups: Group[] = ["n8n automations", "Personal apps", "Telegram bots"];
